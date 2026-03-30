@@ -99,7 +99,7 @@ export default function UploadScreen() {
   };
 
   const pollStatus = async (reportId: string): Promise<void> => {
-    const maxAttempts = 20;
+    const maxAttempts = 40;
     const intervalMs = 3000;
 
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
@@ -123,7 +123,7 @@ export default function UploadScreen() {
       setStatusMessage(`Processing... (${elapsed}s)`);
     }
 
-    throw new Error('Processing timed out after 60 seconds. Please try again.');
+    throw new Error('Processing timed out after 2 minutes. Please try again.');
   };
 
   const handleUpload = async () => {
